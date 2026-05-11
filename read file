@@ -1,0 +1,27 @@
+vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'}
+
+# Initialize counts
+vowel_count = 0
+consonant_count = 0
+
+# Open the file in read mode
+file_name = input("Enter the file name (with extension): ")
+
+try:
+    with open(file_name, 'r') as file:
+        content = file.read()  # Read the entire content
+
+        # Iterate through each character
+        for char in content:
+            if char.isalpha():  # Check if it is an alphabet
+                if char in vowels:
+                    vowel_count += 1
+                else:
+                    consonant_count += 1
+
+    # Display results
+    print("Number of vowels in the file:", vowel_count)
+    print("Number of consonants in the file:", consonant_count)
+
+except FileNotFoundError:
+    print("File not found. Please check the file name.")
